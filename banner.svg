@@ -1,111 +1,168 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="800" height="240">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" width="900" height="290">
   <defs>
-    <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ff2d95"/>
-      <stop offset="50%" stop-color="#7b2ff7"/>
-      <stop offset="100%" stop-color="#00f0ff"/>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d99462"/>
+      <stop offset="50%" stop-color="#b8763f"/>
+      <stop offset="100%" stop-color="#8f5a2e"/>
     </linearGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <linearGradient id="neckGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e6bd82"/>
+      <stop offset="100%" stop-color="#c99b5f"/>
+    </linearGradient>
+    <linearGradient id="bridgeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e0e0e0"/>
+      <stop offset="100%" stop-color="#9a9a9a"/>
+    </linearGradient>
+    <radialGradient id="knobGrad" cx="40%" cy="40%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#c9b88a"/>
+    </radialGradient>
   </defs>
 
-  <rect width="800" height="240" fill="#0a0a0f" rx="12"/>
+  <!-- Фон в стиле GitHub Dark -->
+  <rect width="900" height="290" fill="#0d1117"/>
+  <rect x="0.5" y="0.5" width="899" height="289" fill="none" stroke="#30363d" stroke-width="1" rx="6"/>
 
-  <text x="400" y="95" font-family="'Courier New', monospace" font-size="44" font-weight="bold"
-        fill="url(#neonGrad)" text-anchor="middle" filter="url(#glow)" letter-spacing="6">
+  <!-- HEADSTOCK -->
+  <path d="M 30 115 Q 30 105, 45 105 L 105 108 Q 125 110, 146 120 L 146 180 Q 125 190, 105 192 L 45 195 Q 30 195, 30 185 Z"
+        fill="url(#bodyGrad)" stroke="#5c3a1e" stroke-width="1.5"/>
+
+  <!-- Колки: 6 в линию -->
+  <g fill="#b0b0b0" stroke="#505050" stroke-width="0.5">
+    <circle cx="42" cy="118" r="4"/>
+    <circle cx="42" cy="130" r="4"/>
+    <circle cx="42" cy="142" r="4"/>
+    <circle cx="42" cy="154" r="4"/>
+    <circle cx="42" cy="166" r="4"/>
+    <circle cx="42" cy="178" r="4"/>
+  </g>
+
+  <!-- NUT -->
+  <rect x="146" y="122" width="6" height="56" fill="#f0e6d2" stroke="#8a7a5a" stroke-width="0.5"/>
+
+  <!-- ГРИФ -->
+  <rect x="152" y="122" width="445" height="56" fill="url(#neckGrad)" stroke="#8a6a3a" stroke-width="1"/>
+
+  <!-- Лады -->
+  <g stroke="#d0d0d0" stroke-width="1.5" opacity="0.85">
+    <line x1="182" y1="122" x2="182" y2="178"/>
+    <line x1="212" y1="122" x2="212" y2="178"/>
+    <line x1="242" y1="122" x2="242" y2="178"/>
+    <line x1="272" y1="122" x2="272" y2="178"/>
+    <line x1="302" y1="122" x2="302" y2="178"/>
+    <line x1="332" y1="122" x2="332" y2="178"/>
+    <line x1="362" y1="122" x2="362" y2="178"/>
+    <line x1="392" y1="122" x2="392" y2="178"/>
+    <line x1="422" y1="122" x2="422" y2="178"/>
+    <line x1="452" y1="122" x2="452" y2="178"/>
+    <line x1="482" y1="122" x2="482" y2="178"/>
+    <line x1="512" y1="122" x2="512" y2="178"/>
+    <line x1="542" y1="122" x2="542" y2="178"/>
+    <line x1="572" y1="122" x2="572" y2="178"/>
+  </g>
+
+  <!-- Маркеры ладов -->
+  <g fill="#f0e6d2" opacity="0.65">
+    <circle cx="227" cy="150" r="3"/>
+    <circle cx="287" cy="150" r="3"/>
+    <circle cx="347" cy="150" r="3"/>
+    <circle cx="407" cy="146" r="2.5"/>
+    <circle cx="407" cy="154" r="2.5"/>
+    <circle cx="467" cy="150" r="3"/>
+    <circle cx="527" cy="150" r="3"/>
+  </g>
+
+  <!-- КОРПУС (двойной вырез) -->
+  <path d="M 595 122 Q 570 105, 558 82 Q 555 68, 590 62 Q 640 48, 710 44 Q 780 42, 828 65 Q 870 86, 880 132 Q 885 172, 865 205 Q 838 240, 780 253 Q 710 262, 645 255 Q 600 248, 590 230 Q 578 212, 592 198 Q 600 188, 595 178 Z"
+        fill="url(#bodyGrad)" stroke="#5c3a1e" stroke-width="1.5"/>
+
+  <!-- ПИКГАРД -->
+  <path d="M 608 108 Q 640 95, 680 95 Q 705 95, 720 108 Q 728 118, 730 135 L 730 165 Q 728 182, 720 192 Q 705 205, 680 205 Q 640 205, 608 192 Q 595 182, 592 165 L 592 135 Q 595 118, 608 108 Z"
+        fill="#f0e6d2" stroke="#c9b88a" stroke-width="1"/>
+
+  <!-- 3 сингла -->
+  <g fill="#e8e0c8" stroke="#a8997a" stroke-width="1">
+    <rect x="608" y="128" width="14" height="44" rx="2"/>
+    <rect x="644" y="128" width="14" height="44" rx="2"/>
+    <rect x="680" y="128" width="14" height="44" rx="2"/>
+  </g>
+
+  <!-- Полюсные магниты -->
+  <g fill="#8a7a5a">
+    <circle cx="615" cy="133" r="1.3"/><circle cx="615" cy="139" r="1.3"/>
+    <circle cx="615" cy="145" r="1.3"/><circle cx="615" cy="151" r="1.3"/>
+    <circle cx="615" cy="157" r="1.3"/><circle cx="615" cy="163" r="1.3"/>
+    <circle cx="615" cy="168" r="1.3"/>
+    <circle cx="651" cy="133" r="1.3"/><circle cx="651" cy="139" r="1.3"/>
+    <circle cx="651" cy="145" r="1.3"/><circle cx="651" cy="151" r="1.3"/>
+    <circle cx="651" cy="157" r="1.3"/><circle cx="651" cy="163" r="1.3"/>
+    <circle cx="651" cy="168" r="1.3"/>
+    <circle cx="687" cy="133" r="1.3"/><circle cx="687" cy="139" r="1.3"/>
+    <circle cx="687" cy="145" r="1.3"/><circle cx="687" cy="151" r="1.3"/>
+    <circle cx="687" cy="157" r="1.3"/><circle cx="687" cy="163" r="1.3"/>
+    <circle cx="687" cy="168" r="1.3"/>
+  </g>
+
+  <!-- БРИДЖ -->
+  <rect x="730" y="126" width="32" height="48" rx="2" fill="url(#bridgeGrad)" stroke="#606060" stroke-width="1"/>
+  <g fill="#505050">
+    <rect x="732" y="127" width="6" height="6" rx="1"/>
+    <rect x="732" y="135" width="6" height="6" rx="1"/>
+    <rect x="732" y="143" width="6" height="6" rx="1"/>
+    <rect x="732" y="151" width="6" height="6" rx="1"/>
+    <rect x="732" y="159" width="6" height="6" rx="1"/>
+    <rect x="732" y="167" width="6" height="6" rx="1"/>
+  </g>
+
+  <!-- Ручки громкости/тембра -->
+  <circle cx="792" cy="160" r="8" fill="url(#knobGrad)" stroke="#8a7a5a" stroke-width="1"/>
+  <circle cx="810" cy="185" r="8" fill="url(#knobGrad)" stroke="#8a7a5a" stroke-width="1"/>
+  <circle cx="820" cy="215" r="8" fill="url(#knobGrad)" stroke="#8a7a5a" stroke-width="1"/>
+
+  <!-- ============ СТРУНЫ (вибрируют) ============ -->
+  <!-- 6 струн, y = 130, 138, 146, 154, 162, 170 -->
+  <!-- От порожка (x=149) до бриджа (x=735) -->
+  <!-- Толстые вибрируют медленнее и сильнее -->
+
+  <path d="M 149 130 Q 442 128 735 130" stroke="#e0e0e0" stroke-width="0.9" fill="none">
+    <animate attributeName="d"
+      values="M 149 130 Q 442 128 735 130;M 149 130 Q 442 130 735 130;M 149 130 Q 442 132 735 130;M 149 130 Q 442 130 735 130;M 149 130 Q 442 128 735 130"
+      keyTimes="0;0.25;0.5;0.75;1" dur="0.25s" repeatCount="indefinite"/>
+  </path>
+
+  <path d="M 149 138 Q 442 135.5 735 138" stroke="#d4d4d4" stroke-width="1.1" fill="none">
+    <animate attributeName="d"
+      values="M 149 138 Q 442 135.5 735 138;M 149 138 Q 442 138 735 138;M 149 138 Q 442 140.5 735 138;M 149 138 Q 442 138 735 138;M 149 138 Q 442 135.5 735 138"
+      keyTimes="0;0.25;0.5;0.75;1" dur="0.3s" repeatCount="indefinite"/>
+  </path>
+
+  <path d="M 149 146 Q 442 143 735 146" stroke="#c8c8c8" stroke-width="1.3" fill="none">
+    <animate attributeName="d"
+      values="M 149 146 Q 442 143 735 146;M 149 146 Q 442 146 735 146;M 149 146 Q 442 149 735 146;M 149 146 Q 442 146 735 146;M 149 146 Q 442 143 735 146"
+      keyTimes="0;0.25;0.5;0.75;1" dur="0.35s" repeatCount="indefinite"/>
+  </path>
+
+  <path d="M 149 154 Q 442 150 735 154" stroke="#bcbcbc" stroke-width="1.5" fill="none">
+    <animate attributeName="d"
+      values="M 149 154 Q 442 150 735 154;M 149 154 Q 442 154 735 154;M 149 154 Q 442 158 735 154;M 149 154 Q 442 154 735 154;M 149 154 Q 442 150 735 154"
+      keyTimes="0;0.25;0.5;0.75;1" dur="0.42s" repeatCount="indefinite"/>
+  </path>
+
+  <path d="M 149 162 Q 442 157 735 162" stroke="#b0b0b0" stroke-width="1.7" fill="none">
+    <animate attributeName="d"
+      values="M 149 162 Q 442 157 735 162;M 149 162 Q 442 162 735 162;M 149 162 Q 442 167 735 162;M 149 162 Q 442 162 735 162;M 149 162 Q 442 157 735 162"
+      keyTimes="0;0.25;0.5;0.75;1" dur="0.48s" repeatCount="indefinite"/>
+  </path>
+
+  <path d="M 149 170 Q 442 164 735 170" stroke="#a4a4a4" stroke-width="1.9" fill="none">
+    <animate attributeName="d"
+      values="M 149 170 Q 442 164 735 170;M 149 170 Q 442 170 735 170;M 149 170 Q 442 176 735 170;M 149 170 Q 442 170 735 170;M 149 170 Q 442 164 735 170"
+      keyTimes="0;0.25;0.5;0.75;1" dur="0.55s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Подпись -->
+  <text x="450" y="282" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif"
+        font-size="11" fill="#8b949e" text-anchor="middle" letter-spacing="4" font-weight="500">
     ALEX ENDLESS VOID
   </text>
-
-  <text x="400" y="130" font-family="'Courier New', monospace" font-size="13"
-        fill="#8a8a9a" text-anchor="middle" letter-spacing="6">
-    ♪ ELECTRIC GUITAR · CODE · ROCK ♪
-  </text>
-
-  <g transform="translate(205, 205)">
-    <rect x="0"   y="-20" width="10" height="20" fill="#ff2d95" rx="2">
-      <animate attributeName="height" values="20;50;20" dur="0.6s" repeatCount="indefinite"/>
-      <animate attributeName="y"      values="-20;-50;-20" dur="0.6s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="20"  y="-35" width="10" height="35" fill="#f63aa1" rx="2">
-      <animate attributeName="height" values="35;15;35" dur="0.75s" repeatCount="indefinite"/>
-      <animate attributeName="y"      values="-35;-15;-35" dur="0.75s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="40"  y="-15" width="10" height="15" fill="#ed47ad" rx="2">
-      <animate attributeName="height" values="15;45;15" dur="0.85s" repeatCount="indefinite"/>
-      <animate attributeName="y"      values="-15;-45;-15" dur="0.85s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="60"  y="-45" width="10" height="45" fill="#e454b9" rx="2">
-      <animate attributeName="height" values="45;25;45" dur="0.65s" repeatCount="indefinite"/>
-      <animate attributeName="y"      values="-45;-25;-45" dur="0.65s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="80"  y="-25" width="10" height="25" fill="#db61c5" rx="2">
-      <animate attributeName="height" values="25;55;25" dur="0.7s" repeatCount="indefinite"/>
-      <animate attributeName="y"      values="-25;-55;-25" dur="0.7s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="100" y="-50" width="10" height="50" fill="#d26ed1" rx="2">
-      <animate attributeName="height" values="50;15;50" dur="0.9s" repeatCount="indefinite"/>
-      <animate attributeName="y"      values="-50;-15;-50" dur="0.9s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="120" y="-30" width="10" height="30" fill="#c97bdd" rx="2">
-      <animate attributeName="height" values="30;50;30" dur="0.55s" repeatCount="indefinite"/>
-      <animate attributeName="y"      values="-30;-50;-30" dur="0.55s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="140" y="-10" width="10" height="10" fill="#c088e9" rx="2">
-      <animate attributeName="height" values="10;40;10" dur="0.8s" repeatCount="indefinite"/>
-      <animate attributeName="y"      values="-10;-40;-10" dur="0.8s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="160" y="-35" width="10" height="35" fill="#b795f5" rx="2">
-      <animate attributeName="height" values="35;20;35" dur="0.7s" repeatCount="indefinite"/>
-      <animate attributeName="y"      values="-35;-20;-35" dur="0.7s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="180" y="-15" width="10" height="15" fill="#aea2ff" rx="2">
-      <animate attributeName="height" values="15;45;15" dur="0.6s" repeatCount="indefinite"/>
-      <animate attributeName="y"      values="-15;-45;-15" dur="0.6s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="200" y="-45" width="10" height="45" fill="#a5afff" rx="2">
-      <animate attributeName="height" values="45;10;45" dur="0.85s" repeatCount="indefinite"/>
-      <animate attributeName="y"      values="-45;-10;-45" dur="0.85s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="220" y="-20" width="10" height="20" fill="#9cbcff" rx="2">
-      <animate attributeName="height" values="20;50;20" dur="0.75s" repeatCount="indefinite"/>
-      <animate attributeName="y"      values="-20;-50;-20" dur="0.75s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="240" y="-40" width="10" height="40" fill="#93c9ff" rx="2">
-      <animate attributeName="height" values="40;15;40" dur="0.65s" repeatCount="indefinite"/>
-      <animate attributeName="y"      values="-40;-15;-40" dur="0.65s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="260" y="-25" width="10" height="25" fill="#8ad6ff" rx="2">
-      <animate attributeName="height" values="25;55;25" dur="0.9s" repeatCount="indefinite"/>
-      <animate attributeName="y"      values="-25;-55;-25" dur="0.9s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="280" y="-10" width="10" height="10" fill="#81e3ff" rx="2">
-      <animate attributeName="height" values="10;45;10" dur="0.55s" repeatCount="indefinite"/>
-      <animate attributeName="y"      values="-10;-45;-10" dur="0.55s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="300" y="-50" width="10" height="50" fill="#78f0ff" rx="2">
-      <animate attributeName="height" values="50;20;50" dur="0.7s" repeatCount="indefinite"/>
-      <animate attributeName="y"      values="-50;-20;-50" dur="0.7s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="320" y="-30" width="10" height="30" fill="#6ffdff" rx="2">
-      <animate attributeName="height" values="30;50;30" dur="0.8s" repeatCount="indefinite"/>
-      <animate attributeName="y"      values="-30;-50;-30" dur="0.8s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="340" y="-15" width="10" height="15" fill="#66ffff" rx="2">
-      <animate attributeName="height" values="15;40;15" dur="0.6s" repeatCount="indefinite"/>
-      <animate attributeName="y"      values="-15;-40;-15" dur="0.6s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="360" y="-40" width="10" height="40" fill="#5dffff" rx="2">
-      <animate attributeName="height" values="40;10;40" dur="0.75s" repeatCount="indefinite"/>
-      <animate attributeName="y"      values="-40;-10;-40" dur="0.75s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="380" y="-20" width="10" height="20" fill="#54ffff" rx="2">
-      <animate attributeName="height" values="20;50;20" dur="0.85s" repeatCount="indefinite"/>
-      <animate attributeName="y"      values="-20;-50;-20" dur="0.85s" repeatCount="indefinite"/>
-    </rect>
-  </g>
 </svg>
